@@ -122,9 +122,9 @@ Lưu ý: Render Free có thể cần thời gian khởi động khi hệ thống
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
-| Admin | thanhhoai@cyberwash.vn | Cập nhật mật khẩu demo |
-| Staff | Xem tài khoản trong seedUsers.js | Cập nhật mật khẩu demo |
-| Customer | Xem tài khoản trong seedUsers.js | Cập nhật mật khẩu demo |
+| Admin | thanhhoai@cyberwash.vn | thanhhoai22112005 |
+| Staff | thanhhoai2@cyberwash.vn| thanhhoai22112005 |
+| Customer | thanhhoai3@cyberwash.vn| thanhhoai22112005 |
 
 Tài khoản mẫu được quản lý tại:
 
