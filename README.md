@@ -55,8 +55,7 @@ Dự án sử dụng phong cách giao diện Cyberpunk 2077 với nền tối k�
 | APK Android | [Trang tải bản build Android](https://expo.dev/accounts/vothanhhoaicd-cntt18a/projects/mobile/builds/d2d279a8-e1ba-4f2c-8075-552ab6b269e1) |
 | Expo | [Danh sách bản build](https://expo.dev/accounts/vothanhhoaicd-cntt18a/projects/mobile/builds) |
 | Tài liệu dự án | [DOC.md](DOC.md) |
-| Video giới thiệu |[VIDEO]
-(https://drive.google.com/file/d/1wcql6FhHKeHWYh0rrVzZ2uRgcDElgX6n/view?usp=sharing) |
+| Video giới thiệu |[VIDEO](https://drive.google.com/file/d/1wcql6FhHKeHWYh0rrVzZ2uRgcDElgX6n/view?usp=sharing) |
 
 Lưu ý: Render Free có thể cần thời gian khởi động khi hệ thống không được sử dụng trong một khoảng thời gian.
 
