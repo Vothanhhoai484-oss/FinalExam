@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 
-export const API_URL = 'http://192.168.31.132:3000/api';
+export const API_URL = 'https://cyberwash2077.onrender.com/api';
 
 const TOKEN_KEY = 'cyberwash_token';
 
