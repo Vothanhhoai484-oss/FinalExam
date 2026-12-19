@@ -1,0 +1,256 @@
+[hidden] {
+    display: none !important;
+}
+
+.manage-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.manage-stats article {
+    background: #111827;
+    border: 1px solid #263247;
+    border-top: 3px solid #00f5ff;
+    padding: 22px;
+    border-radius: 9px;
+}
+
+.manage-stats article:nth-child(2) {
+    border-top-color: #a855f7;
+}
+
+.manage-stats article:nth-child(3) {
+    border-top-color: #fcee09;
+}
+
+.manage-stats small {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.manage-stats h2 {
+    color: #00f5ff;
+    font-size: 25px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+input,
+textarea,
+select {
+    color: #f8fafc;
+    background: #090e1a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 12px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #00f5ff;
+    box-shadow: 0 0 15px #00f5ff15;
+}
+
+.primary-button {
+    padding: 12px 18px;
+    background: #00f5ff;
+    border: 1px solid #00f5ff;
+    color: #090e1a;
+    font-weight: 900;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.primary-button:hover {
+    background: #fcee09;
+    border-color: #fcee09;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-button {
+    border: 1px solid #00f5ff55;
+    background: #00f5ff10;
+    color: #00f5ff;
+    padding: 6px 10px;
+    font-size: 11px;
+    margin: 3px;
+    border-radius: 4px;
+}
+
+.action-button:hover {
+    background: #00f5ff30;
+}
+
+.action-button.danger {
+    color: #fca5a5;
+    background: #ef444410;
+    border-color: #ef444455;
+}
+
+.action-button.success {
+    color: #86efac;
+    border-color: #22c55e66;
+    background: #22c55e10;
+}
+
+table td {
+    max-width: 300px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+table td:last-child {
+    min-width: 150px;
+}
+
+#notification:not(:empty) {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+#notification.success {
+    color: #86efac;
+    border: 1px solid #22c55e66;
+    background: #22c55e15;
+}
+
+#notification.error,
+#formError:not(:empty) {
+    color: #fca5a5;
+    background: #ef444415;
+    border: 1px solid #ef444455;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+dialog {
+    width: min(600px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    background: #111827;
+    color: #f8fafc;
+    border: 1px solid #00f5ff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 0 50px #00f5ff22;
+}
+
+dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(5px);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263247;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.dialog-header h2 {
+    font-size: 21px;
+    color: #fcee09;
+}
+
+.dialog-header button {
+    color: #00f5ff;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #00f5ff;
+    font-size: 12px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+}
+
+.form-field textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.form-field input[type="checkbox"] {
+    width: auto;
+}
+
+.dialog-actions,
+.pagination {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.pagination {
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.order-item {
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 800px) {
+    .manage-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .toolbar input {
+        width: 100%;
+    }
+
+    dialog {
+        padding: 18px;
+    }
+}

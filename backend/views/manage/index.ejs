@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý | CYBER WASH 2077</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/manage.css">
+    <script src="/js/manage.js" defer></script>
+</head>
+
+<body
+    data-role="<%= user.role %>"
+    data-section="<%= section %>"
+>
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">CW</div>
+        <div>
+            <h2>CYBER<span>WASH</span></h2>
+            <small>2077 CONTROL SYSTEM</small>
+        </div>
+    </a>
+
+    <div class="menu-title">MAIN CONTROL</div>
+
+    <nav class="menu">
+
+        <a href="/dashboard">▦ Tổng quan</a>
+
+        <a href="/manage/page/services">👕 Dịch vụ</a>
+
+        <a href="/manage/page/orders">▣ Đơn giặt</a>
+
+        <a href="/manage/page/schedules">▤ Lịch nhận trả đồ</a>
+
+        <% if (user.role === 'admin') { %>
+
+            <a href="/manage/page/staff">♙ Nhân viên</a>
+
+            <a href="/manage/page/customers">☷ Khách hàng</a>
+
+        <% } %>
+
+        <% if (['admin','staff'].includes(user.role)) { %>
+
+            <a href="/manage/page/assignments">✓ Phân công</a>
+
+        <% } %>
+
+        <% if (['admin','customer'].includes(user.role)) { %>
+
+            <a href="/manage/page/payments">₫ Thanh toán</a>
+
+            <a href="/manage/page/reviews">★ Đánh giá</a>
+
+        <% } %>
+
+        <% if (user.role === 'admin') { %>
+
+            <a href="/dashboard#reports">▥ Báo cáo</a>
+
+        <% } %>
+
+        <a href="/manage/page/profile">♙ Hồ sơ cá nhân</a>
+
+        <a href="/">⌂ Trang chủ</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="account">
+            <div class="avatar">
+                <%= user.fullname.charAt(0).toUpperCase() %>
+            </div>
+
+            <div>
+                <strong><%= user.fullname %></strong>
+                <small><%= user.role.toUpperCase() %></small>
+            </div>
+        </div>
+
+        <form action="/logout" method="POST">
+            <button class="logout-button">ĐĂNG XUẤT</button>
+        </form>
+
+    </div>
+
+</aside>
+
+<div class="workspace">
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <small>CYBER WASH / MANAGEMENT CENTER</small>
+                <h2 id="pageTitle">QUẢN LÝ HỆ THỐNG</h2>
+            </div>
+
+        </div>
+
+        <span class="online">● SYSTEM ONLINE</span>
+
+    </header>
+
+    <main>
+
+        <section class="welcome">
+
+            <div>
+                <div class="eyebrow">DATABASE MANAGEMENT</div>
+                <h1 id="heading">Quản lý</h1>
+                <p id="description">Quản lý dữ liệu hệ thống.</p>
+            </div>
+
+            <div class="role-card">
+                <small>ACCESS LEVEL</small>
+                <strong><%= user.role.toUpperCase() %></strong>
+            </div>
+
+        </section>
+
+        <div id="notification" role="status"></div>
+
+        <section class="manage-stats">
+
+            <article>
+                <small>TỔNG BẢN GHI HIỂN THỊ</small>
+                <h2 id="recordCount">0</h2>
+            </article>
+
+            <article>
+                <small>CƠ SỞ DỮ LIỆU</small>
+                <h2>MONGODB</h2>
+            </article>
+
+            <article>
+                <small>CHẾ ĐỘ TRUY CẬP</small>
+                <h2><%= user.role.toUpperCase() %></h2>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Tìm kiếm dữ liệu..."
+                >
+
+                <select id="filterStatus">
+                    <option value="">Tất cả trạng thái</option>
+                </select>
+
+                <button id="refreshButton" class="outline-button">
+                    ↻ Làm mới
+                </button>
+
+                <button id="createButton" class="primary-button" hidden>
+                    + THÊM MỚI
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+
+            </div>
+
+            <div class="pagination" id="pagination" hidden>
+                <button id="prevPage" class="outline-button">Trang trước</button>
+                <span id="pageInfo"></span>
+                <button id="nextPage" class="outline-button">Trang sau</button>
+            </div>
+
+        </section>
+
+        <footer>
+            CYBER WASH 2077 | DEVELOPED BY VÕ THANH HOÀI
+            <br>
+            CDCNTT18A14 • CHỦ ĐỀ 05 – LAUNDRY
+        </footer>
+
+    </main>
+
+</div>
+
+<dialog id="editorDialog">
+
+    <div class="dialog-header">
+        <h2 id="dialogTitle">THÔNG TIN</h2>
+        <button id="closeDialog" type="button">✕</button>
+    </div>
+
+    <form id="editorForm">
+
+        <div id="formFields"></div>
+
+        <div id="formError" role="alert"></div>
+
+        <div class="dialog-actions">
+            <button type="button" id="cancelButton" class="outline-button">
+                Hủy bỏ
+            </button>
+
+            <button type="submit" id="saveButton" class="primary-button">
+                LƯU THÔNG TIN
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+</body>
+</html>

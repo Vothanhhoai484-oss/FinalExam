@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CYBER WASH 2077</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body data-role="<%= user.role %>">
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">CW</div>
+        <div>
+            <h2>CYBER<span>WASH</span></h2>
+            <small>2077 CONTROL SYSTEM</small>
+        </div>
+    </a>
+
+    <div class="menu-title">MAIN CONTROL</div>
+
+    <nav class="menu">
+
+        <a href="/dashboard" class="active">
+            ▦ Tổng quan
+        </a>
+
+        <a href="/manage/page/services">
+            👕 Quản lý dịch vụ
+        </a>
+
+        <a href="/manage/page/orders">
+            ▣ Quản lý đơn giặt
+        </a>
+
+        <a href="/manage/page/schedules">
+            ▤ Lịch nhận trả đồ
+        </a>
+
+        <% if (user.role === 'admin') { %>
+
+            <a href="/manage/page/staff">
+                ♙ Quản lý nhân viên
+            </a>
+
+            <a href="/manage/page/customers">
+                ☷ Quản lý khách hàng
+            </a>
+
+        <% } %>
+
+        <% if (['admin', 'staff'].includes(user.role)) { %>
+
+            <a href="/manage/page/assignments">
+                ✓ Phân công công việc
+            </a>
+
+        <% } %>
+
+        <% if (['admin', 'customer'].includes(user.role)) { %>
+
+            <a href="/manage/page/payments">
+                ₫ Thanh toán & đối soát
+            </a>
+
+            <a href="/manage/page/reviews">
+                ★ Đánh giá dịch vụ
+            </a>
+
+        <% } %>
+
+        <% if (user.role === 'admin') { %>
+
+            <a href="#reports">
+                ▥ Báo cáo thống kê
+            </a>
+
+        <% } %>
+
+        <a href="/manage/page/profile">
+            ♙ Hồ sơ cá nhân
+        </a>
+
+        <a href="/">
+            ⌂ Trang chủ
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="account">
+
+            <div class="avatar">
+                <%= user.fullname.charAt(0).toUpperCase() %>
+            </div>
+
+            <div>
+                <strong><%= user.fullname %></strong>
+                <small><%= user.role.toUpperCase() %></small>
+            </div>
+
+        </div>
+
+        <form action="/logout" method="POST">
+            <button type="submit" class="logout-button">
+                ĐĂNG XUẤT
+            </button>
+        </form>
+
+    </div>
+
+</aside>
+
+<div class="workspace">
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Mở menu"
+            >
+                ☰
+            </button>
+
+            <div>
+                <small>CYBER WASH / CONTROL CENTER</small>
+                <h2>DASHBOARD</h2>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+            <span class="online">● SYSTEM ONLINE</span>
+            <span id="clock">--:--:--</span>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="welcome">
+
+            <div>
+
+                <div class="eyebrow">
+                    SYSTEM ACCESS GRANTED
+                </div>
+
+                <h1>
+                    Xin chào,
+                    <span><%= user.fullname %></span>
+                </h1>
+
+                <p>
+                    Chào mừng bạn đến với hệ thống
+                    CYBER WASH 2077.
+                </p>
+
+            </div>
+
+            <div class="role-card">
+
+                <small>ACCESS LEVEL</small>
+
+                <strong>
+                    <%= user.role.toUpperCase() %>
+                </strong>
+
+            </div>
+
+        </section>
+
+        <% if (user.role === 'admin') { %>
+
+        <div id="statusMessage" role="status"></div>
+
+        <!-- TONG QUAN HE THONG -->
+
+        <section class="section-heading">
+
+            <div>
+                <small>01 / SYSTEM OVERVIEW</small>
+                <h2>TỔNG QUAN HỆ THỐNG</h2>
+            </div>
+
+            <button
+                id="refreshButton"
+                class="outline-button"
+                type="button"
+            >
+                ↻ Làm mới
+            </button>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card cyan">
+
+                <div class="stat-icon">▣</div>
+
+                <p>Tổng đơn hàng</p>
+
+                <h2 id="totalOrders">--</h2>
+
+                <small>ALL ORDERS</small>
+
+            </article>
+
+            <article class="stat-card yellow">
+
+                <div class="stat-icon">◷</div>
+
+                <p>Chờ xác nhận</p>
+
+                <h2 id="pendingOrders">--</h2>
+
+                <small>PENDING</small>
+
+            </article>
+
+            <article class="stat-card purple">
+
+                <div class="stat-icon">↻</div>
+
+                <p>Đang xử lý</p>
+
+                <h2 id="processingOrders">--</h2>
+
+                <small>PROCESSING</small>
+
+            </article>
+
+            <article class="stat-card green">
+
+                <div class="stat-icon">✓</div>
+
+                <p>Hoàn thành</p>
+
+                <h2 id="completedOrders">--</h2>
+
+                <small>COMPLETED</small>
+
+            </article>
+
+            <article class="stat-card yellow">
+
+                <div class="stat-icon">₫</div>
+
+                <p>Doanh thu</p>
+
+                <h2 id="totalRevenue">--</h2>
+
+                <small>TOTAL REVENUE</small>
+
+            </article>
+
+            <article class="stat-card cyan">
+
+                <div class="stat-icon">♙</div>
+
+                <p>Khách hàng</p>
+
+                <h2 id="totalCustomers">--</h2>
+
+                <small>CUSTOMERS</small>
+
+            </article>
+
+            <article class="stat-card purple">
+
+                <div class="stat-icon">♟</div>
+
+                <p>Nhân viên</p>
+
+                <h2 id="totalStaff">--</h2>
+
+                <small>EMPLOYEES</small>
+
+            </article>
+
+            <article class="stat-card green">
+
+                <div class="stat-icon">★</div>
+
+                <p>Đánh giá trung bình</p>
+
+                <h2 id="averageRating">--</h2>
+
+                <small>CUSTOMER RATING</small>
+
+            </article>
+
+        </section>
+
+        <!-- BIEU DO DOANH THU VA HIEU SUAT -->
+
+        <section class="chart-grid">
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <small>02 / REVENUE ANALYTICS</small>
+                        <h2>BIỂU ĐỒ DOANH THU</h2>
+                    </div>
+
+                    <select
+                        id="revenueDays"
+                        aria-label="Khoảng thời gian thống kê"
+                    >
+                        <option value="7">7 ngày</option>
+                        <option value="30">30 ngày</option>
+                    </select>
+
+                </div>
+
+                <div
+                    class="revenue-total"
+                    id="chartRevenue"
+                >
+                    --
+                </div>
+
+                <div
+                    id="revenueChart"
+                    class="revenue-chart"
+                >
+                    Đang tải dữ liệu...
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <small>03 / PERFORMANCE</small>
+                        <h2>HIỆU SUẤT XỬ LÝ</h2>
+                    </div>
+
+                </div>
+
+                <div class="completion-circle">
+
+                    <div class="completion-inner">
+
+                        <strong id="completionRate">
+                            --
+                        </strong>
+
+                        <small>HOÀN THÀNH</small>
+
+                    </div>
+
+                </div>
+
+                <div class="metric">
+
+                    <span>Dịch vụ đang cung cấp</span>
+
+                    <strong id="totalServices">--</strong>
+
+                </div>
+
+                <div class="metric">
+
+                    <span>Lịch đang chờ xử lý</span>
+
+                    <strong id="totalSchedules">--</strong>
+
+                </div>
+
+                <div class="metric">
+
+                    <span>Công việc đang hoạt động</span>
+
+                    <strong id="totalAssignments">--</strong>
+
+                </div>
+
+                <div class="metric">
+
+                    <span>Đơn đã hủy</span>
+
+                    <strong id="cancelledOrders">--</strong>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- DICH VU VA THANH TOAN -->
+
+        <section class="chart-grid">
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <small>
+                            04 / SERVICE ANALYTICS
+                        </small>
+
+                        <h2>DỊCH VỤ PHỔ BIẾN</h2>
+
+                    </div>
+
+                </div>
+
+                <div id="popularServices">
+                    Đang tải dữ liệu...
+                </div>
+
+                <a
+                    href="/manage/page/services"
+                    class="outline-button"
+                >
+                    Quản lý dịch vụ →
+                </a>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <small>
+                            05 / FINANCE CONTROL
+                        </small>
+
+                        <h2>THANH TOÁN & ĐỐI SOÁT</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="finance-card">
+
+                    <span>Chưa thanh toán</span>
+
+                    <strong id="unpaidAmount">--</strong>
+
+                </div>
+
+                <div class="finance-card reconciled">
+
+                    <span>Đã đối soát</span>
+
+                    <strong id="reconciledAmount">
+                        --
+                    </strong>
+
+                </div>
+
+                <div class="finance-card refunded">
+
+                    <span>Đã hoàn tiền</span>
+
+                    <strong id="refundedAmount">
+                        --
+                    </strong>
+
+                </div>
+
+                <a
+                    href="/manage/page/payments"
+                    class="outline-button"
+                >
+                    Quản lý thanh toán →
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- DON HANG GAN DAY -->
+
+        <section class="panel order-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <small>06 / LIVE ORDERS</small>
+                    <h2>ĐƠN HÀNG GẦN ĐÂY</h2>
+                </div>
+
+                <a
+                    href="/manage/page/orders"
+                    class="outline-button"
+                >
+                    Xem tất cả →
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Mã đơn</th>
+
+                            <th>Khách hàng</th>
+
+                            <th>Tổng tiền</th>
+
+                            <th>Trạng thái</th>
+
+                            <th>Ngày tạo</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recentOrders">
+
+                        <tr>
+
+                            <td colspan="5">
+                                Đang tải dữ liệu...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- BAO CAO CSV -->
+
+        <section class="panel reports" id="reports">
+
+            <div>
+
+                <small>07 / DATA EXPORT</small>
+
+                <h2>XUẤT BÁO CÁO</h2>
+
+                <p>
+                    Tải dữ liệu thực tế từ MongoDB
+                    dưới dạng CSV.
+                </p>
+
+            </div>
+
+            <div class="report-actions">
+
+                <a href="/web/reports/export?type=orders">
+                    ↓ Báo cáo đơn hàng
+                </a>
+
+                <a href="/web/reports/export?type=payments">
+                    ↓ Báo cáo thanh toán
+                </a>
+
+            </div>
+
+        </section>
+
+        <% } else { %>
+
+        <!-- DASHBOARD NHAN VIEN VA KHACH HANG -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <small>PERSONAL CONTROL CENTER</small>
+
+                    <h2>THÔNG TIN TÀI KHOẢN</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Họ tên</span>
+
+                <strong><%= user.fullname %></strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Email</span>
+
+                <strong><%= user.email %></strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Vai trò</span>
+
+                <strong>
+                    <%= user.role.toUpperCase() %>
+                </strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Trạng thái</span>
+
+                <strong>Đang hoạt động</strong>
+
+            </div>
+
+        </section>
+
+        <br>
+
+        <section class="section-heading">
+
+            <div>
+
+                <small>QUICK ACCESS</small>
+
+                <h2>TRUY CẬP NHANH</h2>
+
+            </div>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <a
+                href="/manage/page/services"
+                class="stat-card cyan"
+            >
+
+                <div class="stat-icon">👕</div>
+
+                <p>Dịch vụ giặt ủi</p>
+
+                <h2>DỊCH VỤ</h2>
+
+                <small>VIEW SERVICES →</small>
+
+            </a>
+
+            <a
+                href="/manage/page/orders"
+                class="stat-card yellow"
+            >
+
+                <div class="stat-icon">▣</div>
+
+                <p>Theo dõi đơn hàng</p>
+
+                <h2>ĐƠN GIẶT</h2>
+
+                <small>VIEW ORDERS →</small>
+
+            </a>
+
+            <a
+                href="/manage/page/schedules"
+                class="stat-card purple"
+            >
+
+                <div class="stat-icon">▤</div>
+
+                <p>Lịch nhận trả đồ</p>
+
+                <h2>LỊCH HẸN</h2>
+
+                <small>VIEW SCHEDULES →</small>
+
+            </a>
+
+            <% if (user.role === 'staff') { %>
+
+                <a
+                    href="/manage/page/assignments"
+                    class="stat-card green"
+                >
+
+                    <div class="stat-icon">✓</div>
+
+                    <p>Công việc được giao</p>
+
+                    <h2>CÔNG VIỆC</h2>
+
+                    <small>MY ASSIGNMENTS →</small>
+
+                </a>
+
+            <% } %>
+
+            <% if (user.role === 'customer') { %>
+
+                <a
+                    href="/manage/page/payments"
+                    class="stat-card green"
+                >
+
+                    <div class="stat-icon">₫</div>
+
+                    <p>Thanh toán giả lập</p>
+
+                    <h2>THANH TOÁN</h2>
+
+                    <small>MY PAYMENTS →</small>
+
+                </a>
+
+                <a
+                    href="/manage/page/reviews"
+                    class="stat-card yellow"
+                >
+
+                    <div class="stat-icon">★</div>
+
+                    <p>Phản hồi chất lượng</p>
+
+                    <h2>ĐÁNH GIÁ</h2>
+
+                    <small>MY REVIEWS →</small>
+
+                </a>
+
+            <% } %>
+
+            <a
+                href="/manage/page/profile"
+                class="stat-card cyan"
+            >
+
+                <div class="stat-icon">♙</div>
+
+                <p>Thông tin cá nhân</p>
+
+                <h2>HỒ SƠ</h2>
+
+                <small>MY PROFILE →</small>
+
+            </a>
+
+        </section>
+
+        <% } %>
+
+        <footer>
+
+            CYBER WASH 2077 |
+            DEVELOPED BY VÕ THANH HOÀI
+
+            <br>
+
+            CDCNTT18A14 • CHỦ ĐỀ 05 – LAUNDRY
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
